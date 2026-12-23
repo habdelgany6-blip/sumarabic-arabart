@@ -4,7 +4,7 @@ Fine-tune `moussaKam/AraBART` (139M parameters) on 2,000 pairs from the SumArabi
 
 **Course project 3** — one technique (a pretrained Transformer), one dataset (SumArabic), a working demo, and an honest evaluation.
 
-![The app: an Arabic article in, a generated headline and ROUGE scores out](results/screenshots/01-generate.png)
+![The app: an Arabic article in, a generated headline out](results/screenshots/01-generate.png)
 
 *The shipped model, not a mock-up: the headline above is what `heshamabdelgany/sumarabic-arabart` generates for a frozen test row. A 20-second recording of the app in use is in [`results/demo.mp4`](results/demo.mp4) (GIF fallback: [`results/demo.gif`](results/demo.gif)).*
 
@@ -42,13 +42,14 @@ Each record has a `text` and a `headline`. **The reference summary in this datas
 ## What is in this repository
 
 ```
-app/app.py                     Streamlit app (Arabic RTL, light theme, two tabs)
+app/app.py                     Streamlit app (one page, dark theme, Arabic in / headline out)
 app/sample_test.jsonl          test rows the app loads as examples
 src/eval_ar.py                 Arabic-normalizing ROUGE + bootstrap
 notebook/                      the Colab notebook that runs the pipeline
 samples/                       the frozen train/valid/test/ood rows
 results/eval_results.json      reported metrics for the 250 test rows
 results/screenshots/           the app running the shipped model
+.streamlit/config.toml         theme settings so a local run looks like the screenshots
 results/demo.mp4, demo.gif     screen recording of the app in use
 ```
 
