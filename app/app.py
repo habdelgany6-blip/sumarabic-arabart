@@ -1,7 +1,15 @@
 import html
 import json
+import sys
 import os
 import re
+
+import sys
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+for _p in (os.path.join(_HERE, "..", "src"), os.path.dirname(_HERE), _HERE):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 import streamlit as st
 
