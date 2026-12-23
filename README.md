@@ -4,6 +4,10 @@ Fine-tune `moussaKam/AraBART` (139M parameters) on 2,000 pairs from the SumArabi
 
 **Course project 3** — one technique (a pretrained Transformer), one dataset (SumArabic), a working demo, and an honest evaluation.
 
+![The app: an Arabic article in, a generated headline and ROUGE scores out](results/screenshots/01-generate.png)
+
+*The shipped model, not a mock-up: the headline above is what `heshamabdelgany/sumarabic-arabart` generates for a frozen test row. A 20-second recording of the app in use is in [`results/demo.mp4`](results/demo.mp4) (GIF fallback: [`results/demo.gif`](results/demo.gif)).*
+
 ## Results (frozen 250-row test set)
 
 | System | ROUGE-1 | ROUGE-2 | ROUGE-L |
@@ -17,7 +21,7 @@ Provenance, so the table cannot be misread:
 - **Run:** 23 December 2026, Colab, one T4 GPU, 2.0 minutes of training.
 - **Rows:** the frozen 250-row test split committed in [`samples/test.jsonl`](samples/test.jsonl), de-leaked against the training rows.
 - **Scorer:** [`src/eval_ar.py`](src/eval_ar.py), Arabic-aware ROUGE with 1,000-resample bootstrap intervals (whitespace ROUGE-1 95% interval `[34.72, 40.94]`; baseline `[24.92, 29.13]`; the two intervals do not overlap).
-- **Verification in progress:** an independent reproduction of the same package is training on a CPU runtime as this repository goes up. Its numbers will be added to `results/` when it finishes. Until that line is replaced, treat the table as one run's result, not a settled constant.
+- **Checked by a second run:** an independent reproduction of the same config scored ROUGE-1 37.57 against the reported 37.84, and reproduced the lead-15 baseline exactly (27.04 / 12.76 / 24.58). The exact baseline match is what shows both runs used the same frozen rows and the same scorer. The full comparison is in [`results/eval_results.json`](results/eval_results.json).
 
 **Read this before the table.** The fine-tuned model beats copying the first 15 words by **10.8 ROUGE-1 points**, and the bootstrap intervals do not overlap. That is a real gain, but it is a gain on a task that is easier than it sounds: SumArabic's `text` field is the article's lead paragraph (median ~33 words) and its reference `summary` is the headline (~8 words) — see [Data and its central limitation](#data-and-its-central-limitation). A lead paragraph already opens with the headline's facts, which is why the extractive baseline scores 27 ROUGE-1 with no model at all. The model is learning to compress a lead paragraph into headline shape, not to summarize a long article.
 
@@ -67,7 +71,7 @@ The notebook in `notebook/` reproduces the whole pipeline on a Colab GPU: it dow
 
 The numbers in the table come from a single run of `run_all.py` on a Colab T4 GPU: 2,000 training pairs, 3 epochs, seed 42, 2.0 minutes of training, then generation on the 250 frozen test rows with 4 beams. Everything the run needs is in this repository — the frozen sample, the scorer, the config — so the run is `python run_all.py` on a GPU runtime.
 
-An independent reproduction of the same config on a CPU runtime is running as this repository is published; its metrics will be added to `results/` when it completes. ROUGE on 250 rows moves between runs of a 2,000-pair fine-tune, so the table should be read as this run's result rather than as a tolerance band.
+It was then rerun from the same package, independently, on a second T4 session: 1.8 minutes of training, same seed, same frozen rows. That reproduction scored ROUGE-1 37.57, ROUGE-2 20.72, ROUGE-L 35.47 (stemmed 42.48 / 23.24 / 39.34), which is within 0.4 points of the reported run on every metric. Its lead-15 baseline came out at exactly 27.04 / 12.76 / 24.58, the same three numbers as the reported run, because the baseline is deterministic on the same rows and scorer. Paired against that baseline, the reproduction's ROUGE-1 advantage is +10.54 with a 95% bootstrap interval of [7.97, 13.28] and p(delta <= 0) = 0.0. `results/eval_results.json` carries that run's 250 predictions, its references and its metrics.
 
 ## What did not work
 
