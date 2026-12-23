@@ -111,7 +111,7 @@ The notebook in `notebook/` is the full pipeline as designed for a GPU: it downl
 
 ## 8. The app
 
-`app/app.py` is a Streamlit app, Arabic RTL, Cairo font, warm light theme, with two tabs. The first takes an Arabic text in a paste box and returns the generated headline plus the three ROUGE cards for that pair, scored with the same Arabic-aware scorer as the evaluation. The second evaluates a test example: it loads a row from the frozen test set, generates the headline for it, and shows the reference, the generated headline and the three ROUGE cards side by side. It loads the model from `SUMMARIC_MODEL_DIR` (a Hugging Face repo id or a local folder). Screenshots and the screen recording in `results/` are of the shipped model, not of a demo mode.
+`app/app.py` is a Streamlit app: one page, English interface, dark theme with a single olive accent, no second hue. You paste an Arabic article into the input box, set the two controls that are real settings (max length, number of beams), press **Generate headline**, and the generated headline appears in an output card below. Arabic appears only where it belongs — the article input and the generated headline, both right-to-left. It loads the model from `SUMMARIC_MODEL_DIR` (a Hugging Face repo id or a local folder), and if no checkpoint is set it echoes the first 15 words of the input with a note saying so. Screenshots and the screen recording in `results/` are of the shipped model, not of a demo mode.
 
 ## 9. Limitations
 
@@ -132,6 +132,7 @@ The notebook in `notebook/` is the full pipeline as designed for a GPU: it downl
 | `samples/*.jsonl` | the frozen sample (2,000 / 250 / 250 / 100) |
 | `results/eval_results.json` | metrics, intervals and provenance for the 250 test rows |
 | `results/screenshots/` | the app running the shipped model |
+| `.streamlit/config.toml` | theme settings for a local run |
 | `results/demo.mp4`, `results/demo.gif` | screen recording of the app in use |
 
 ## 11. References
