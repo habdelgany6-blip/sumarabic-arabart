@@ -52,6 +52,8 @@ results/demo.mp4, demo.gif     screen recording of the app in use
 
 The weights are on Hugging Face, not in this repo: **`heshamabdelgany/sumarabic-arabart`**
 
+The checkpoint is produced by the reproduction run described below and is uploaded to that repository when the run finishes; if the repository is still empty when you read this, the weights are landing there, and `results/eval_results.json` in this repo is the metrics file from the reported GPU run.
+
 ```bash
 pip install -r requirements.txt
 SUMMARIC_MODEL_DIR=heshamabdelgany/sumarabic-arabart streamlit run app/app.py
