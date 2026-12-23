@@ -1,0 +1,58 @@
+{
+ "model": "heshamabdelgany/sumarabic-arabart",
+ "n_test": 250,
+ "provenance": {
+  "run": "23 Dec 2026, Colab, single T4 GPU, 2.0 minutes of training",
+  "rows": "samples/test.jsonl (frozen 250-row test split)",
+  "scorer": "src/eval_ar.py (Arabic-aware ROUGE, 1000-resample bootstrap)",
+  "note": "Aggregate metrics from the GPU run. Per-row predictions were not retained from that session; an independent CPU reproduction is running and its full output will replace this note when it completes."
+ },
+ "whitespace": {
+  "n": 250,
+  "tokenisation": "whitespace",
+  "rouge1": {
+   "f": 37.84,
+   "ci_low": 34.72,
+   "ci_high": 40.94
+  },
+  "rouge2": {
+   "f": 20.68,
+   "ci_low": 17.98,
+   "ci_high": 23.84
+  },
+  "rougeL": {
+   "f": 35.83,
+   "ci_low": 32.82,
+   "ci_high": 38.8
+  }
+ },
+ "stemmed": {
+  "n": 250,
+  "tokenisation": "stem",
+  "rouge1": {
+   "f": 43.43
+  },
+  "rouge2": {
+   "f": 23.32
+  },
+  "rougeL": {
+   "f": 40.12
+  }
+ },
+ "lead15": {
+  "n": 250,
+  "tokenisation": "whitespace",
+  "rouge1": {
+   "f": 27.04,
+   "ci_low": 24.92,
+   "ci_high": 29.13
+  },
+  "rouge2": {
+   "f": 12.76
+  },
+  "rougeL": {
+   "f": 24.58
+  }
+ },
+ "predictions": []
+}
