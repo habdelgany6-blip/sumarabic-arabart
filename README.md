@@ -6,7 +6,7 @@ Fine-tune `moussaKam/AraBART` (139M parameters) on 2,000 pairs from the SumArabi
 
 ![The app: an Arabic article in, a generated headline out](results/screenshots/01-generate.png)
 
-*The shipped model, not a mock-up: the headline above is what `heshamabdelgany/sumarabic-arabart` generates for a frozen test row. A 20-second recording of the app in use is in [`results/demo.mp4`](results/demo.mp4) (GIF fallback: [`results/demo.gif`](results/demo.gif)).*
+*The shipped model, not a mock-up: the headline above is what `heshamabdelgany/sumarabic-arabart` generates for a frozen test row. A 56-second recording of the app in use, three frozen test rows generated live, is in [`results/demo.mp4`](results/demo.mp4) (GIF fallback: [`results/demo.gif`](results/demo.gif)).*
 
 ## Results (frozen 250-row test set)
 
