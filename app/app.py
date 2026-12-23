@@ -94,7 +94,7 @@ if "text" not in st.session_state:
 
 s1, s2, _ = st.columns([1, 1, 2], gap="large")
 with s1:
-    length = st.selectbox("Max length", ["Short · 24 tokens", "Medium · 48 tokens"])
+    length = st.selectbox("Max length", ["Short · 24", "Medium · 48"])
 with s2:
     beams = st.slider("Beams", 1, 4, 2)
 MAX_NEW = 24 if length.startswith("Short") else 48
