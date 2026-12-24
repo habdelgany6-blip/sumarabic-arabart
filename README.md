@@ -6,7 +6,7 @@ Fine-tune `moussaKam/AraBART` (139M parameters) on 2,000 pairs from the SumArabi
 
 ![The app: an Arabic article in, a generated headline out](results/screenshots/01-generate.png)
 
-*The shipped model, not a mock-up: the headline above is what `heshamabdelgany/sumarabic-arabart` generates for a frozen test row. A 56-second recording of the app in use, three frozen test rows generated live, is in [`results/demo.mp4`](results/demo.mp4) (GIF fallback: [`results/demo.gif`](results/demo.gif)).*
+*The shipped model, not a mock-up: the headline above is what the [published checkpoint](https://huggingface.co/heshamabdelgany/sumarabic-arabart) generates for a frozen test row. A 56-second recording of the app in use, three frozen test rows generated live, is in [`results/demo.mp4`](results/demo.mp4) (GIF fallback: [`results/demo.gif`](results/demo.gif)).*
 
 ## Results (frozen 250-row test set)
 
@@ -55,9 +55,9 @@ results/demo.mp4, demo.gif     screen recording of the app in use
 
 ## Running it
 
-The weights are on Hugging Face, not in this repo: **`heshamabdelgany/sumarabic-arabart`**
+The weights are on Hugging Face, not in this repo: **[heshamabdelgany/sumarabic-arabart](https://huggingface.co/heshamabdelgany/sumarabic-arabart)**
 
-The checkpoint is produced by the reproduction run described below and is uploaded to that repository when the run finishes; if the repository is still empty when you read this, the weights are landing there, and `results/eval_results.json` in this repo is the metrics file from the reported GPU run.
+That repository is public and holds the fine-tuned checkpoint itself: `model.safetensors` (139M parameters) with its tokenizer files, plus the `eval_results.json` from the run that produced it. The app downloads it on first launch when `SUMMARIC_MODEL_DIR` is set to the repo id.
 
 ```bash
 pip install -r requirements.txt
@@ -70,7 +70,7 @@ The notebook in `notebook/` reproduces the whole pipeline on a Colab GPU: it dow
 
 ## Reproducing these numbers
 
-The numbers in the table come from a single run of `run_all.py` on a Colab T4 GPU: 2,000 training pairs, 3 epochs, seed 42, 2.0 minutes of training, then generation on the 250 frozen test rows with 4 beams. Everything the run needs is in this repository — the frozen sample, the scorer, the config — so the run is `python run_all.py` on a GPU runtime.
+The numbers in the table come from a single run on a Colab T4 GPU: 2,000 training pairs, 3 epochs, seed 42, 2.0 minutes of training, then generation on the 250 frozen test rows with 4 beams. Everything the run needs is in this repository — the frozen sample, the scorer, the config — and the run itself is the notebook in [`notebook/`](notebook/), which does the whole pipeline end to end on a GPU runtime.
 
 It was then rerun from the same package, independently, on a second T4 session: 1.8 minutes of training, same seed, same frozen rows. That reproduction scored ROUGE-1 37.57, ROUGE-2 20.72, ROUGE-L 35.47 (stemmed 42.48 / 23.24 / 39.34), which is within 0.4 points of the reported run on every metric. Its lead-15 baseline came out at exactly 27.04 / 12.76 / 24.58, the same three numbers as the reported run, because the baseline is deterministic on the same rows and scorer. Paired against that baseline, the reproduction's ROUGE-1 advantage is +10.54 with a 95% bootstrap interval of [7.97, 13.28] and p(delta <= 0) = 0.0. `results/eval_results.json` carries that run's 250 predictions, its references and its metrics.
 
