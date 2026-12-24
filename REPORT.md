@@ -91,7 +91,7 @@ Max input 256 is not a guess: the longest text in the corpus is 193 tokens, so n
 | AraBART fine-tuned, stemmed | 43.43 | 23.32 | 40.12 |
 | Copy first 15 words, whitespace | 27.04 | 12.76 | 24.58 |
 
-Provenance: 23 December 2026, one Colab T4 GPU, 2.0 minutes of training, 250 frozen test rows, scorer `src/eval_ar.py`, 1,000-resample bootstrap. Whitespace ROUGE-1 95% intervals: model `[34.72, 40.94]`, baseline `[24.92, 29.13]`. The intervals do not overlap. An independent CPU reproduction of the same package is running; its metrics will be added to `results/` when it completes.
+Provenance: 23 December 2026, one Colab T4 GPU, 2.0 minutes of training, 250 frozen test rows, scorer `src/eval_ar.py`, 1,000-resample bootstrap. Whitespace ROUGE-1 95% intervals: model `[34.72, 40.94]`, baseline `[24.92, 29.13]`. The intervals do not overlap. An independent reproduction of the same package ran on a second T4 session; its metrics are in §7 and its 250 predictions are in `results/eval_results.json`.
 
 ### Reading the result
 
@@ -103,7 +103,7 @@ Why the baseline is strong here: the lead paragraph is short and already front-l
 
 ## 7. Reproduction note
 
-Every number in §6 comes from one run of `run_all.py` on a Colab T4 GPU on 23 December 2026: 2,000 training pairs, 3 epochs (375 optimizer steps), seed 42, 2.0 minutes of training, then 4-beam generation over the 250 frozen test rows. The run is one command on a GPU runtime, and the frozen rows and scorer are committed here, so the evaluation can be repeated without rebuilding anything.
+Every number in §6 comes from one run of the notebook in `notebook/` on a Colab T4 GPU on 23 December 2026: 2,000 training pairs, 3 epochs (375 optimizer steps), seed 42, 2.0 minutes of training, then 4-beam generation over the 250 frozen test rows. The notebook does the whole pipeline on a GPU runtime, and the frozen rows and scorer are committed here, so the evaluation can be repeated without rebuilding anything.
 
 An independent reproduction of the same package ran afterwards on a second T4 session (1.8 minutes of training, same seed, same frozen rows). It scored ROUGE-1 37.57, ROUGE-2 20.72, ROUGE-L 35.47, stemmed 42.48 / 23.24 / 39.34, and its lead-15 baseline came out at exactly 27.04 / 12.76 / 24.58 — the same three numbers as the reported run, because the baseline is deterministic on the same rows and scorer. So the reported table is reproducible to within 0.4 points on every metric, and `results/eval_results.json` now carries that reproduction's 250 predictions and paired comparison (+10.54 ROUGE-1, 95% interval [7.97, 13.28]).
 
